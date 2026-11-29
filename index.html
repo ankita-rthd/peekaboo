@@ -272,7 +272,10 @@ ALIENS.forEach((a,i)=>{$('#al'+i).innerHTML='<div>'+art(a.id)+'</div>'});
 
 /* ---------- audio ---------- */
 let ac;
-function beep(f=600,d=.12,v=.15){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.6,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
+/* iOS Safari keeps an AudioContext suspended until it is resumed inside a touch, so unlock it on every tap */
+function unlockAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
+addEventListener('touchend',unlockAudio,{passive:true});addEventListener('click',unlockAudio);
+function beep(f=600,d=.12,v=.15){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.6,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
 const chime=()=>{beep(660,.15);setTimeout(()=>beep(880,.2),150);setTimeout(()=>beep(1175,.3),320)};
 
 /* ---------- screens ---------- */
@@ -443,9 +446,10 @@ function drawSpots(){if(st!=='scan'&&!detShown)return;const c=$('#det');if(!c.wi
 /* ---------- hunt flow ---------- */
 function camFail(e){
  const pr=location.protocol,local=pr==='content:'||pr==='file:';let m;
- if(local)m='The game was opened as a file (from WhatsApp or Downloads), so Chrome refuses the camera. Upload it to a host like Netlify Drop or GitHub Pages and open the https:// link in Chrome.';
- else if(!window.isSecureContext||!navigator.mediaDevices)m='Chrome only allows the camera on https:// links. Open the game from a hosted https:// address.';
- else if(e&&e.name==='NotAllowedError')m='Camera is blocked. Tap the padlock next to the address, open Permissions, set Camera to Allow, then reload.';
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(local)m='The game was opened as a file (from WhatsApp, Files or Downloads), so the browser refuses the camera. Open the hosted https:// link in '+(ios?'Safari':'Chrome')+' instead.';
+ else if(!window.isSecureContext||!navigator.mediaDevices)m=ios?'The camera is not available here. Open the https:// link in Safari itself, not inside WhatsApp, Instagram or another app.':'Chrome only allows the camera on https:// links. Open the game from a hosted https:// address.';
+ else if(e&&e.name==='NotAllowedError')m=ios?'Camera is blocked. Tap the aA (or page) button in the address bar, open Website Settings, set Camera to Allow, then reload.':'Camera is blocked. Tap the padlock next to the address, open Permissions, set Camera to Allow, then reload.';
  else if(e&&e.name==='NotFoundError')m='No camera was found on this device.';
  else m='Camera could not start ('+(e&&e.name||'error')+'). Close other apps using the camera and try again.';
  const b=$('#camErr');b.textContent=m;b.style.display='block';setMsg('Camera is off. You can still drag to look around.')}
@@ -456,7 +460,8 @@ async function startHunt(){
  count=0;misses=0;gyro=false;$('#camErr').style.display='none';
  if(!safeOK){await new Promise(r=>{$('#safe').classList.add('on');$('#bSafe').onclick=()=>{safeOK=true;$('#safe').classList.remove('on');r()}})}
  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('#vid').srcObject=stream;await $('#vid').play();$('#vid').style.display='block';$('#ar').classList.remove('nocam')}
+ /* iOS Safari will not start a camera <video> that is display:none, so show it BEFORE play(), and never wait on play() forever */
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#vid');v.muted=true;v.playsInline=true;v.srcObject=stream;v.style.display='block';$('#ar').classList.remove('nocam');await Promise.race([v.play(),new Promise(r=>setTimeout(r,2500))])}
  catch(e){$('#vid').style.display='none';$('#ar').classList.add('nocam');camFail(e)}
  arOn=true;last=performance.now();
  scanReady=0;warm0=0;spots.length=0;hideSpot=null;detBusy=false;detAcc=0;lastMsg='';prepDetector();
