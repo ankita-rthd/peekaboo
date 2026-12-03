@@ -28,12 +28,17 @@ section>*{position:relative}
 .lt{position:relative;display:flex;flex-direction:column;align-items:center;font-family:'Chewy',Fredoka,sans-serif;font-weight:400;line-height:.78}
 .lt>span{display:flex;align-items:flex-end}
 .lt b{display:inline-block;position:relative;font-weight:400;color:var(--c);top:var(--y,0);rotate:var(--r,0deg);margin:0 -.035em;
- -webkit-text-stroke:.13em #2a1363;paint-order:stroke fill;text-shadow:0 .09em 0 #2a1363,0 .16em .12em #0006;
+
  animation:drop .7s cubic-bezier(.3,1.7,.5,1) backwards,wig 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*70ms + .25s),calc(var(--i)*-.3s)}
+.lt b::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;color:var(--ol);-webkit-text-stroke:.16em var(--ol);text-shadow:0 .07em 0 var(--ol),0 .12em .14em #0004}
+.lt{--ol:#2a1363}body.light .lt{--ol:#6a3fc9}body.light .lt b::before{-webkit-text-stroke:.12em var(--ol);text-shadow:0 .05em .12em #6a3fc933}
 .lt b::after{content:"";position:absolute;left:22%;top:16%;width:22%;height:12%;border-radius:50%;background:#fff;opacity:.55;rotate:-30deg}
 @keyframes drop{from{transform:translateY(-90px) scale(.4);opacity:0}}
 @keyframes wig{0%,100%{translate:0 0}50%{translate:0 -.06em}}
-.l1{font-size:min(29vw,118px)}.l2{font-size:min(15vw,58px);margin:-.32em 0 -.28em -2.6em;z-index:1}.l3{font-size:min(33vw,132px)}
+.l1{font-size:min(29vw,118px,10vh);font-size:min(29vw,118px,10svh)}.l2{font-size:min(15vw,58px,5vh);font-size:min(15vw,58px,5svh);margin:-.32em 0 -.28em -2.6em;z-index:1}.l3{font-size:min(33vw,132px,11.5vh);font-size:min(33vw,132px,11.5svh)}
+#home,#splash{padding-top:calc(env(safe-area-inset-top,0px) + 62px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+#hShip{width:min(40vw,160px,15vh);width:min(40vw,160px,15svh)}#spShip{width:min(46vw,190px,20svh)!important}
+@media (max-height:760px){#home{gap:8px}#home>.safe{display:none}}
 .logo2 .sp{position:absolute;color:#fff;text-shadow:0 0 10px #fff;font-size:20px;animation:twk 2.4s ease-in-out infinite;pointer-events:none}
 body.light .logo2 .sp{color:#ffb52e;text-shadow:0 0 8px #ffd23d}
 @media (prefers-reduced-motion:reduce){.lt b{animation:none}}
@@ -295,7 +300,7 @@ body.light .pl1{opacity:.55}body.light .ship{filter:drop-shadow(0 8px 18px #6a3f
 </section>
 
 <section id="home">
-  <h1 class="logo2" aria-label="Peekaboo"><span class="lt"><span class="l1"><b style="--c:#e3a8ff;--r:-6deg;--y:0;--i:0">P</b><b style="--c:#ffe27a;--r:4deg;--y:.04em;--i:1">e</b><b style="--c:#8ef0c4;--r:-3deg;--y:-.02em;--i:2">e</b><b style="--c:#ffa8c8;--r:7deg;--y:.02em;--i:3">K</b></span><span class="l2"><b style="--c:#ff9a8f;--r:-8deg;--y:0;--i:4">a</b></span><span class="l3"><b style="--c:#19b5bf;--r:-5deg;--y:0;--i:5">B</b><b style="--c:#ffa8c8;--r:4deg;--y:.05em;--i:6">o</b><b style="--c:#a8f07a;--r:-4deg;--y:-.01em;--i:7">o</b></span></span><span class="sp" style="left:0;top:8%">✦</span><span class="sp" style="right:2%;top:-2%;font-size:14px;animation-delay:.7s">✦</span><span class="sp" style="right:-2%;top:52%;font-size:24px;animation-delay:1.3s">✦</span><span class="sp" style="left:6%;bottom:4%;font-size:13px;animation-delay:1.9s">✦</span></h1>
+  <h1 class="logo2" aria-label="Peekaboo"><span class="lt"><span class="l1"><b data-t="P" style="--c:#e3a8ff;--r:-6deg;--y:0;--i:0">P</b><b data-t="e" style="--c:#ffe27a;--r:4deg;--y:.04em;--i:1">e</b><b data-t="e" style="--c:#8ef0c4;--r:-3deg;--y:-.02em;--i:2">e</b><b data-t="K" style="--c:#ffa8c8;--r:7deg;--y:.02em;--i:3">K</b></span><span class="l2"><b data-t="a" style="--c:#ff9a8f;--r:-8deg;--y:0;--i:4">a</b></span><span class="l3"><b data-t="B" style="--c:#19b5bf;--r:-5deg;--y:0;--i:5">B</b><b data-t="o" style="--c:#ffa8c8;--r:4deg;--y:.05em;--i:6">o</b><b data-t="o" style="--c:#a8f07a;--r:-4deg;--y:-.01em;--i:7">o</b></span></span><span class="sp" style="left:0;top:8%">✦</span><span class="sp" style="right:2%;top:-2%;font-size:14px;animation-delay:.7s">✦</span><span class="sp" style="right:-2%;top:52%;font-size:24px;animation-delay:1.3s">✦</span><span class="sp" style="left:6%;bottom:4%;font-size:13px;animation-delay:1.9s">✦</span></h1>
   <div class="shipwrap bob" id="hShip"></div>
   <p class="tag">A little out of this world.</p>
   <button class="btn" id="bStart">Start hunt</button>
@@ -549,9 +554,17 @@ function audioInit(){if(AU.ac)return;const C=window.AudioContext||window.webkitA
  AU.dly=ac.createDelay(1);AU.dly.delayTime.value=.33;const fb=ac.createGain();fb.gain.value=.3;const lp=ac.createBiquadFilter();lp.frequency.value=2600;AU.dly.connect(lp);lp.connect(fb);fb.connect(AU.dly);const dg=ac.createGain();dg.gain.value=.35;lp.connect(dg);dg.connect(AU.master);
  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;AU.noise=nb;
  if(MU.want){const w=MU.want;MU.want=null;musicPlay(w)}}
-function unlockAudio(){audioInit();if(AU.ac&&AU.ac.state!=='running')AU.ac.resume().catch(()=>{})}
-addEventListener('touchend',unlockAudio,{passive:true});addEventListener('pointerdown',unlockAudio);
-document.addEventListener('visibilitychange',()=>{if(!AU.ac)return;document.hidden?AU.ac.suspend():AU.ac.resume().catch(()=>{})});
+/* iPhones mute Web Audio when the ring/silent switch is on, unless the page is a media "playback" session */
+function silentURL(){const n=4410,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8820,true);v.setUint32(28,8820,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+ for(let i=0;i<n;i++)v.setUint8(44+i,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(IOS){try{if(!AU.tag){const a=AU.tag=new Audio(silentURL());a.loop=true;a.setAttribute('playsinline','');a.setAttribute('x-webkit-airplay','deny');a.play().catch(()=>{AU.tag=null})}
+  else if(AU.tag.paused&&!document.hidden)AU.tag.play().catch(()=>{})}catch(e){}}
+ audioInit();if(AU.ac&&AU.ac.state!=='running')AU.ac.resume().catch(()=>{})}
+addEventListener('touchend',unlockAudio,{passive:true});addEventListener('pointerdown',unlockAudio);addEventListener('click',unlockAudio);
+document.addEventListener('visibilitychange',()=>{if(AU.tag)document.hidden?AU.tag.pause():AU.tag.play().catch(()=>{});if(!AU.ac)return;document.hidden?AU.ac.suspend():AU.ac.resume().catch(()=>{})});
 function send(g,dest,amt){if(!dest||!amt)return;const s=AU.ac.createGain();s.gain.value=amt;g.connect(s);s.connect(dest)}
 function tone(o){const ac=AU.ac;if(!ac)return;const t=Math.max(o.t??ac.currentTime,ac.currentTime),osc=ac.createOscillator(),g=ac.createGain();
  osc.type=o.type||'sine';osc.frequency.setValueAtTime(o.f,t);if(o.f2)osc.frequency.exponentialRampToValueAtTime(o.f2,t+(o.glide??o.dur));if(o.det)osc.detune.value=o.det;
@@ -811,7 +824,7 @@ function ol(m,c,t=1.06){const o=new THREE.Mesh(m.geometry,new THREE.MeshBasicMat
 function seg(a,b,r,m){const v=new THREE.Vector3().subVectors(b,a),l=v.length(),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return c}
 function eye(r,iris=0x17233d){const g=new THREE.Group(),e=new THREE.Mesh(new THREE.SphereGeometry(r,22,16),new THREE.MeshPhysicalMaterial({color:iris,roughness:.12,clearcoat:1}));e.scale.set(1,1.18,.55);g.add(e);
  g.add(sph(r*.34,BM(0xffffff),1,1,.5,r*.32,r*.45,r*.42),sph(r*.16,BM(0xffffff),1,1,.5,-r*.3,-r*.35,r*.46));return g}
-function halo(c,s){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.dot,color:c,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.7}));m.scale.setScalar(s);m.raycast=noRay;return m}
+function halo(c,s){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.dot,color:c,transparent:true,depthWrite:false,blending:THREE.NormalBlending,opacity:.5}));m.scale.setScalar(s);m.raycast=noRay;return m}
 function fluffGeo(r,amp){const g=new THREE.SphereGeometry(r,48,32),p=g.attributes.position,v=new THREE.Vector3();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();const k=1+amp*(.55*Math.sin(v.x*14+v.y*6)*Math.sin(v.y*12+v.z*8)+.45*Math.sin(v.z*16+v.x*5+v.y*3));p.setXYZ(i,v.x*r*k,v.y*r*k,v.z*r*k)}
  g.computeVertexNormals();return g}
@@ -915,15 +928,18 @@ function handleDets(res,q){
   const footX=(side>0?x1:x0)-side*.04*w,footY=y1-.05*h;
   const angH=Math.max(.05,h/H*VF()),D=Math.max(.9,Math.min(5,info[0]/(2*Math.tan(angH/2))));
   const dirF=rayAt(footX,footY,q),pos=dirF.clone().multiplyScalar(D+.4),out=new THREE.Vector3(-dirF.z,0,dirF.x).normalize().multiplyScalar(side);
-  const sp2={cls:d.class,label:info[1],ctr,corners,occ,pos,out},old=spots.find(o=>o.cls===d.class&&o.ctr.angleTo(ctr)<.35);
+  const sp2={cls:d.class,label:info[1],ctr,corners,occ,pos,out,D,side},old=spots.find(o=>o.cls===d.class&&o.ctr.angleTo(ctr)<.35);
   if(old)Object.assign(old,sp2);else if(spots.length<6){spots.push(sp2);SFX.tick();bell(mtof(84+spots.length*2),now(),.04,.5)}}}
 function chooseSpot(minAng){const dir=new THREE.Vector3();cam.getWorldDirection(dir);dir.y=0;dir.normalize();let best=null,ba=-1;
  for(const s of spots){const a=dir.angleTo(new THREE.Vector3(s.pos.x,0,s.pos.z).normalize());if(a>ba){ba=a;best=s}}
  return ba>=minAng?best:null}
-function hideBehind(s){hideSpot=s;alien=makeAlien(cur);const u=alien.userData;alien.position.copy(s.pos);
- u.home=s.pos.clone();u.base=s.pos.clone();u.gy=s.pos.y;u.out=s.out;u.peek=1;u.hop.from.copy(s.pos);
- scene.add(alien);st='find';findT=T;SFX.whoosh(1);setMsg(cur.name+' ran off to hide behind '+an(s.label)+'... find '+cur.name+'!');
+function placeHidden(p){alien=makeAlien(cur);const u=alien.userData;p.y=FLOOR;alien.position.copy(p);u.home=p.clone();u.gy=FLOOR;u.hop.from.copy(p);
+ alien.visible=false;u.hidden=true;u.shrink=.001;scene.add(alien);st='find';findT=T;SFX.whoosh(1);
  placeT=setTimeout(()=>{if(arOn&&st==='find')$('#bPlace').style.display='block'},25000)}
+/* the visitor waits on the floor right beside the real object, at a believable distance, and pops out when you look at it */
+function hideBehind(s){hideSpot=s;const d=new THREE.Vector3(s.ctr.x,0,s.ctr.z);if(d.lengthSq()<1e-4)d.set(0,0,-1);d.normalize();
+ const perp=new THREE.Vector3(-d.z,0,d.x).multiplyScalar((s.side||1)*.3),dist=Math.max(1.4,Math.min(2.3,(s.D||1.8)*.9));
+ placeHidden(d.multiplyScalar(dist).add(perp));setMsg(cur.name+' ran off to hide near '+an(s.label)+'... follow the sparkles!')}
 function setScanMsg(t){if(t!==lastMsg){lastMsg=t;setMsg(t)}}
 function scanTick(dt){
  if(modelState==='fail'){hide();return}
@@ -937,12 +953,8 @@ function scanTick(dt){
  setScanMsg(spots.length?'Hiding spots found: '+spots.length+'. Turn around to find more...':'Sweep your phone slowly around the room...')}
 function occPts(rays){const cd=new THREE.Vector3();cam.getWorldDirection(cd);if(!rays.every(r=>r.dot(cd)>.25))return null;const W=innerWidth,H=innerHeight;
  return rays.map(r=>{const v=r.clone().multiplyScalar(5).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]})}
-function updateOcc(){let clip='none';
- if(hideSpot&&alien&&(st==='find'||st==='hello')){const p=occPts(hideSpot.occ);if(p){const W=innerWidth,H=innerHeight;
-  clip=`polygon(evenodd,0px 0px,${W}px 0px,${W}px ${H}px,0px ${H}px,0px 0px,${p.map(q=>q[0].toFixed(0)+'px '+q[1].toFixed(0)+'px').join(',')},${p[0][0].toFixed(0)}px ${p[0][1].toFixed(0)}px)`}}
- if(clip!==lastClip){const g=$('#gl');g.style.clipPath=clip;g.style.webkitClipPath=clip;lastClip=clip}}
-function inOcc(x,y){if(!hideSpot)return false;const p=occPts(hideSpot.occ);if(!p)return false;const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);
- return x>Math.min(...xs)-20&&x<Math.max(...xs)+20&&y>Math.min(...ys)-20&&y<Math.max(...ys)+20}
+function updateOcc(){if(lastClip!=='none'){const g=$('#gl');g.style.clipPath=g.style.webkitClipPath='none';lastClip='none'}}
+const inOcc=()=>false;
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function drawSpots(){if(st!=='scan'&&!detShown)return;const c=$('#det');if(!c.width)return;const x=c.getContext('2d'),W=innerWidth,H=innerHeight;
  x.setTransform(c.width/W,0,0,c.height/H,0,0);x.clearRect(0,0,W,H);detShown=false;if(st!=='scan')return;detShown=true;
@@ -978,11 +990,8 @@ async function startHunt(){
 }
 function hide(){
  hideSpot=null;const dir=new THREE.Vector3();cam.getWorldDirection(dir);
- const th=Math.atan2(-dir.x,-dir.z)+(Math.random()<.5?-1:1)*(1.9+Math.random()*1.2),dist=2+Math.random()*.8;
- alien=makeAlien(cur);alien.position.set(-Math.sin(th)*dist,FLOOR,-Math.cos(th)*dist);
- alien.userData.home=alien.position.clone();alien.userData.hop.from.copy(alien.position);
- scene.add(alien);st='find';findT=T;SFX.whoosh(1);setMsg(cur.name+' is hiding somewhere in the room...');
- placeT=setTimeout(()=>{if(arOn&&st==='find')$('#bPlace').style.display='block'},25000);
+ const th=Math.atan2(-dir.x,-dir.z)+(Math.random()<.5?-1:1)*(1.9+Math.random()*1.2),dist=rnd(1.6,2.2);
+ placeHidden(new THREE.Vector3(-Math.sin(th)*dist,FLOOR,-Math.cos(th)*dist));setMsg(cur.name+' is hiding somewhere in the room. Look for the sparkles!');
 }
 function hint(){if(st!=='find'||!alien)return;const v=cam.worldToLocal(alien.position.clone());setMsg(v.x>0?'Turn to your right ➡':'⬅ Turn to your left');SFX.sonar(1)}
 function nearAlien(x,y){const v=alien.position.clone().setY(alien.position.y+.3).project(cam);return v.z<1&&Math.hypot((v.x+1)/2*innerWidth-x,(1-v.y)/2*innerHeight-y)<110}
@@ -1008,10 +1017,10 @@ function spawnBubble(){const hm=alien.userData.home,r=misses>=3?.13:.09,m=new TH
  const sh=new THREE.Mesh(new THREE.SphereGeometry(r*.22,10,8),BM(0xffffff));sh.position.set(-r*.4,r*.45,r*.65);sh.raycast=noRay;m.add(sh);
  const h=new THREE.Mesh(new THREE.SphereGeometry(r*1.7,8,8),new THREE.MeshBasicMaterial({visible:false}));h.userData.kind='bubble';m.add(h);
  m.scale.setScalar(.01);m.userData={kind:'bubble',age:0,ph:Math.random()*6};scene.add(m);bubbles.push(m);tone({f:300,f2:700,dur:.12,vol:.04})}
-function burst(p,c,kind='star',n=12,spd=.8){for(let i=0;i<n;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX[kind],color:c,transparent:true,depthWrite:false,blending:kind==='heart'?THREE.NormalBlending:THREE.AdditiveBlending}));
+function burst(p,c,kind='star',n=12,spd=.8){for(let i=0;i<n;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX[kind],color:c,transparent:true,depthWrite:false,blending:THREE.NormalBlending}));
  s.position.copy(p);const sc=(kind==='dot'?.06:kind==='heart'?.07:.085)*rnd(.6,1.3);s.scale.setScalar(sc);
  s.userData={v:new THREE.Vector3(rnd(-1,1)*spd*.6,rnd(.2,1)*spd*.8,rnd(-1,1)*spd*.6),life:rnd(.7,1.2),max:1.2,sc,rot:rnd(-6,6),kind};scene.add(s);parts.push(s)}}
-function foodFace(g,y,z,sc=1){const dk=BM(0x2a1408);for(const x of[-1,1]){const e=sph(.009*sc,dk,1,1.2,.5,x*.022*sc,y,z);e.add(sph(.4,BM(0xffffff),1,1,1,.35,.4,.6));g.add(e);g.add(sph(.008*sc,BM(0xff7a9a),1.4,.8,.3,x*.036*sc,y-.012*sc,z-.002))}
+function foodFace(g,y,z,sc=1){const dk=BM(0x2a1408);for(const x of[-1,1]){const e=sph(.009*sc,dk,1,1.2,.5,x*.022*sc,y,z);g.add(sph(.0036*sc,BM(0xffffff),1,1,.5,x*.022*sc+.003*sc,y+.004*sc,z+.004));g.add(e);g.add(sph(.008*sc,BM(0xff7a9a),1.4,.8,.3,x*.036*sc,y-.012*sc,z-.002))}
  const sm=new THREE.Mesh(new THREE.TorusGeometry(.009*sc,.0028*sc,6,14,Math.PI),dk);sm.rotation.z=Math.PI;sm.position.set(0,y-.008*sc,z+.001);g.add(sm)}
 function makeFood(i){const g=new THREE.Group();let m;const k=i%3;
  if(k===0){/* shiny red apple */m=PM(0xe8343a,{roughness:.22,clearcoat:1,clearcoatRoughness:.1});const a=ol(new THREE.Mesh(new THREE.SphereGeometry(.075,32,24),m),0x6a0f0f,1.07);a.scale.set(1.08,.95,1.05);g.add(a);
@@ -1032,8 +1041,8 @@ function makeFood(i){const g=new THREE.Group();let m;const k=i%3;
   foodFace(g,.0,.017)}
  const h=halo(0xfff0a0,.34);h.material.opacity=.45;h.position.z=-.02;g.add(h);
  const hit=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),new THREE.MeshBasicMaterial({visible:false}));hit.userData.kind='food';g.add(hit);g.userData={kind:'food',mat:m,halo:h};return g}
-function spawnFood(){const hm=alien.userData.home,d=new THREE.Vector3(hm.x,0,hm.z).normalize(),side=(count%2?1:-1)*(misses>=3?.38:.6);
- food=makeFood(count);food.position.set(hm.x-d.z*side-d.x*.15,FLOOR+.32,hm.z+d.x*side-d.z*.15);food.userData.start=food.position.clone();food.rotation.y=Math.atan2(-food.position.x,-food.position.z);food.scale.setScalar(.01);food.userData.in=0;scene.add(food);SFX.boing()}
+function spawnFood(){const hm=alien.userData.home,d=new THREE.Vector3(hm.x,0,hm.z).normalize(),side=(count%2?1:-1)*(misses>=3?.22:.3);
+ food=makeFood(count);food.position.set(hm.x-d.z*side-d.x*.3,FLOOR+.36,hm.z+d.x*side-d.z*.3);food.userData.start=food.position.clone();food.rotation.y=Math.atan2(-food.position.x,-food.position.z);food.scale.setScalar(.01);food.userData.in=0;scene.add(food);SFX.boing()}
 const plane=new THREE.Plane(),tmp=new THREE.Vector3();
 function moveFood(x,y){ray.setFromCamera({x:x/innerWidth*2-1,y:-(y/innerHeight)*2+1},cam);
  const n=new THREE.Vector3(-alien.position.x,0,-alien.position.z).normalize();plane.setFromNormalAndCoplanarPoint(n,alien.userData.home);
@@ -1053,7 +1062,7 @@ function onDown(x,y){if(!arOn||!alien||st!=='play')return;const p=pick(x,y);
  else if(cur.id==='gloop'&&p.k==='food'){dragging=true;tone({f:500,f2:700,dur:.06,vol:.08})}}
 function tap(x,y){
  if(!arOn)return;
- if(st==='hello'){const p=pick(x,y);if(p.k==='alien'||nearAlien(x,y)||inOcc(x,y)){hideSpot=null;greet();setMsg('Peekaboo! '+GREET[cur.id])}else{SFX.miss();setMsg('Tap '+(hideSpot?'the '+hideSpot.label:cur.name)+'!')}return}
+ if(st==='hello'){const p=pick(x,y);if(p.k==='alien'||nearAlien(x,y)){hideSpot=null;greet();setMsg('Peekaboo! '+GREET[cur.id])}else{SFX.miss();setMsg('Tap '+(hideSpot?'the '+hideSpot.label:cur.name)+'!')}return}
  if(st!=='play'||cur.id==='momo'||cur.id==='gloop')return;
  const p=pick(x,y),o=p.o,k=p.k;
  if(cur.id==='bloop'&&k==='bubble'){
@@ -1069,7 +1078,7 @@ function win(){
  const u=alien.userData;u.react=.7;musicPlay(null);voice(cur.id,1.25);buzz([40,40,80]);burst(alien.position.clone().setY(FLOOR+.4),0xff7eb6,'heart',14,.9);
  bubbles.splice(0).forEach(b=>scene.remove(b));if(food){scene.remove(food);food=null}
  setMsg(cur.name+' is beaming aboard the Twinkle! 🛸');$('#prog').style.display='none';
- setTimeout(()=>{if(st!=='won'||!alien)return;const m=new THREE.Mesh(new THREE.CylinderGeometry(.2,.32,3.2,32,1,true),new THREE.MeshBasicMaterial({map:TEX.beam,color:0xd9b3ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+ setTimeout(()=>{if(st!=='won'||!alien)return;const m=new THREE.Mesh(new THREE.CylinderGeometry(.2,.32,3.2,32,1,true),new THREE.MeshBasicMaterial({map:TEX.beam,color:0xd9b3ff,transparent:true,opacity:0,blending:THREE.NormalBlending,depthWrite:false,side:THREE.DoubleSide}));
   m.position.copy(alien.position).setY(FLOOR+1.6);m.raycast=noRay;scene.add(m);u.beam={t:0,m};SFX.beam()},700);
  setTimeout(showWin,RM?900:2700);
 }
@@ -1103,8 +1112,9 @@ function loop(){
    const dir=new THREE.Vector3();cam.getWorldDirection(dir);
    const to=alien.position.clone().setY((u.gy??FLOOR)+.3).normalize(),ar=$('#arrow');
    const ang=Math.acos(Math.max(-1,Math.min(1,dir.dot(to))))*180/Math.PI;
-   if(ang<26){st='hello';ar.style.display='none';$('#bPlace').style.display='none';clearTimeout(placeT);u.react=.9;SFX.found();buzz(50);const b=$('#boo');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');setTimeout(()=>voice(cur.id),350);
-    setMsg(hideSpot?'Peekaboo! '+cur.name+' is behind '+an(hideSpot.label)+'. Tap it!':'Found '+cur.name+'! Tap '+cur.name+' to say hello')}
+   if(ang<26){st='hello';ar.style.display='none';$('#bPlace').style.display='none';clearTimeout(placeT);u.react=.9;
+    alien.visible=true;u.hidden=false;u.popT=0;const c0=alien.position.clone().setY(FLOOR+.3);burst(c0,0xffffff,'dot',16,1.1);burst(c0,0xffe45c,'star',10,1.2);SFX.found();buzz(50);const b=$('#boo');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');setTimeout(()=>voice(cur.id),350);
+    setMsg(hideSpot?'Peekaboo! '+cur.name+' was hiding by the '+hideSpot.label+'. Tap '+cur.name+' to say hi!':'Peekaboo! You found '+cur.name+'! Tap to say hi!')}
    else{
     const b=ang>110?0:ang>60?1:2;
     if(!gyro&&T-findT>3&&!u.tip){u.tip=1;setMsg('Drag your finger on the screen to look around')}
@@ -1117,7 +1127,8 @@ function loop(){
    alien.position.x=u.from.x+(u.dest.x-u.from.x)*e;alien.position.z=u.from.z+(u.dest.z-u.from.z)*e;
    if(Math.random()<dt*6)burst(alien.position.clone().setY(FLOOR+.05),0xffffff,'dot',1,.3);
    if(u.gt>=1){u.home.copy(u.dest);u.hop.from.copy(u.dest);u.dest=null;startPlay()}}
-  if(u.peek&&(st==='find'||st==='hello')){const p=.2*(.5+.5*Math.sin(T*1.7));alien.position.x=u.base.x+u.out.x*p;alien.position.z=u.base.z+u.out.z*p}
+  if(u.hidden&&st==='find'){u.rs=(u.rs??0)-dt;if(u.rs<=0){u.rs=.28;burst(alien.position.clone().add(new THREE.Vector3(rnd(-.25,.25),rnd(.1,.55),rnd(-.25,.25))),[0xffe45c,0xffffff,0xc785ff][Math.random()*3|0],'star',1,.25)}}
+  if(u.popT!=null){u.popT+=dt;const k=Math.min(1,u.popT/.7),c1=2.4,c3=c1+1;u.shrink=Math.max(.001,1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2));if(k>=1){u.popT=null;u.shrink=1}}
   if(cur.id==='momo'){const tt=st==='play'?(1-trust)*2.2:st==='won'?0:2.2;u.turn+=(tt-u.turn)*Math.min(1,dt*4);
    if(st==='play'){trust=Math.max(0,Math.min(1,trust+(holding?(misses>=3?.5:.3):-.1)*dt));u.glow.emissiveIntensity=.3+trust*1.8;
     if(holding&&Math.random()<dt*5)burst(alien.position.clone().setY(FLOOR+.55),0xff7eb6,'heart',1,.5);if(holding){u.hb=(u.hb??0)-dt;if(u.hb<=0){SFX.heart(trust);u.hb=.45-trust*.25}}
